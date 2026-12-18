@@ -9,7 +9,7 @@ const names={instagram:'인스타그램',blog:'블로그',x:'X_트위터'}
 const load=p=>read(p,'utf8').trim()
 const evidence=sample?load('결과물/근거.md'):source?load(source):'가상 사례'
 const title=sample?'Ring 홈캠과 영상 접근권한':topic
-const folder=sample?'결과물':'runs/'+Date.now()
+const folder=test && source ? source : sample?'결과물':'runs/'+Date.now()
 const file=k=>folder+'/'+names[k]+'.md'
 async function post(path,body,notion=false){
  const form=body instanceof FormData
